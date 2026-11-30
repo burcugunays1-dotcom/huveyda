@@ -11,4 +11,5 @@
 - [Google Ads saldırıları](https://huveyda.com.tr/reklam-saldirilari): belirtiler, Google'ın iade kuralları, tarayıcıda kayıt testi ve AntiClick tanıtımı
 - [Örnek rapor](https://huveyda.com.tr/ornek-rapor): gerçek bir yerel işletmenin 20 soruluk ölçümü
 - [Bot kaydı](https://huveyda.com.tr/bot-kaydi): sunucu kaydında yapay zekâ botlarını sayan araç
+- [Hakkımızda](https://huveyda.com.tr/hakkimizda): ne yaptığımız, ne yapmadığımız, iletişim
 - [Rehber](https://huveyda.com.tr/rehber): kaynaklı Türkçe yapay zekâ görünürlüğü yazıları

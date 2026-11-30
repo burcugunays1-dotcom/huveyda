@@ -90,6 +90,7 @@
     if (r.samples.length) add('sayfalar', 'Örnek sayfalar', r.samples.map(function (s) { return '<details class="smp"><summary><b>' + s.total + '</b><span>' + esc(s.type) + '<small>' + esc(s.path) + '</small></span><em>' + (s.checks.length ? s.checks.length + ' eksik' : 'eksik yok') + '</em></summary>' + s.checks.map(check).join('') + '</details>'; }).join(''));
     body.innerHTML = brandHead() +
       '<div class="r-head"><div class="ring" style="--p:' + r.total / 100 + '"><b class="say-n">' + r.total + '</b><small aria-hidden="true"></small></div><div><div class="r-site">' + esc(r.site) + ' · ' + day(r.date) + '</div><h2 class="r-tier">' + esc(r.tier) + ' · kademe ' + (r.tierIdx + 1) + '/' + (r.kademeler || []).length + '</h2><p>' + esc(r.tierText) + '</p><div class="r-tiers">' + (r.kademeler || []).map(function (t, i) { return '<span class="' + (i === r.tierIdx ? 'on' : i < r.tierIdx ? 'was' : '') + '">' + t + '</span>'; }).join('') + '</div></div></div>' + diff(r) +
+      '<div id="cihaz"></div>' +
       '<div class="r-acts no-print"><button class="btn btn--sm" data-act="pdf">PDF olarak kaydet</button> <button class="btn btn--line btn--sm" data-act="csv">CSV indir</button><button class="btn btn--line btn--sm" data-act="link">Bağlantıyı kopyala</button><a class="btn btn--line btn--sm" href="/karsilastir?a=' + encodeURIComponent(r.site) + '">Rakiple karşılaştır</a><button class="btn btn--line btn--sm" data-act="brand">Kendi logomla</button><button class="btn btn--line btn--sm" data-act="again">Yeniden ölç</button></div>' +
       '<form class="brand no-print" id="brand" hidden><label>Firma adı<input name="ad" maxlength="60"></label><label>Logo (PNG/JPG, en çok 300 KB)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="btn btn--sm">Rapora uygula</button><button class="btn btn--line btn--sm" type="button" data-act="brandreset">Sıfırla</button><small>Logo yalnız bu tarayıcıda kalır, sunucuya gönderilmez.</small></form>' +
       '<div class="r-layout"><nav class="r-toc no-print" aria-label="Rapor bölümleri">' + S.map(function (s) { return '<a href="#' + s.id + '">' + s.t + '</a>'; }).join('') + '</nav><div class="r-main">' + S.map(function (s) { return s.h; }).join('') + '</div></div>' +
@@ -98,6 +99,7 @@
     document.title = r.site + ' · ' + r.total + '/100 yapay zekâ görünürlük raporu';
     K.count($('.ring b'), 1300); K.play($('.r-head'));
     $$('.r-grid', body).forEach(function (g) { K.seen(g, function () { K.play(g); $$('.say-n', g).forEach(function (n) { K.count(n, 900); }); }, 0.25); });
+    if (K.cihaz && r.id && !r.ornek) K.cihaz($('#cihaz'), r);
     if (K.hiz) K.seen($('#hiz'), function () { K.hiz($('#hizkutu'), r.site); }, 0.05);
     spy();
   }
