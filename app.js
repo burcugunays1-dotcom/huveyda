@@ -3,6 +3,16 @@
   'use strict';
   var $ = K.$, $$ = K.$$, esc = K.esc;
 
+  // ---- uzak bölümler: açılıştan sonra boş zamanda tek tek hazırlanır; bölüm bağlantısına basılırsa hepsi hemen (yoksa yanlış yere iner) ----
+  var bek = $$('.ana>section:not(.hero)'), grafik, erken = false;
+  function hepsi() { erken = true; if (grafik) grafik(); bek.splice(0).forEach(function (s) { s.classList.add('hzr'); }); }
+  function bosta(f) { if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 120); }
+  function sirada() { if (!bek.length) return; bek.shift().classList.add('hzr'); requestAnimationFrame(function () { bosta(sirada); }); }
+  if (location.hash.length > 1) hepsi();
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a) hepsi(); }, true);
+  addEventListener('hashchange', hepsi);
+  addEventListener('load', function () { setTimeout(function () { bosta(sirada); }, 400); });
+
   // ---- boşluk: cümle döner, örnek adres yazılır; ziyaretçi dokununca durur ----
   var Q = [["Bursa'da ev taşımak için size", 'adresini öneririm.', 'ornek-nakliyat.com'], ['Kapıda kaldıysanız önce', 'sitesine bakın.', 'ornek-cilingir.com'], ['Güncel bakır fiyatı için', 'sayfasına bakabilirsiniz.', 'ornek-hurda.com.tr']];
   var qs = $$('.qs button'), site = $('#site'), hata = $('#hata'), say = $('.say'), auto = !K.calm, timer, cur = 0;
@@ -44,17 +54,17 @@
     tarih: ['kismi', 'Güncellik tarihi', 'Görünür tarih var, şemada yok.', '"dateModified": "2026-11-29"', 2]
   };
   var E = [['kapi', 'js', 'yazar', 'sss', 'ilk'], ['kapi', 'yol', 'yazar', 'tip', 'ilk'], ['kapi', 'js', 'yazar', 'olgu', 'tarih'], ['kapi', 'js', 'yazar', 'olgu', 'ilk']];
-  var M = { tam: ['✓', 'Tam'], kismi: ['◐', 'Kısmi'], eksik: ['✕', 'Eksik'] }, tabs = $$('.tabs [role=tab]'), rows = $('#rows'), fix = $('#fix'), touring = !K.calm, tour;
+  var M = { tam: ['✓', 'Tam'], kismi: ['◐', 'Kısmi'], eksik: ['✕', 'Eksik'] }, tabs = $$('.tabs [role=tab]'), rows = $('#rows'), fix = $('#fix'), touring = !K.calm, tour, hazir = false;
   function pick(k) {
     $$('.row', rows).forEach(function (r) { r.setAttribute('aria-pressed', r.getAttribute('data-k') === k); });
     var f = F[k];
     fix.innerHTML = '<h3>' + esc(f[1]) + '</h3><p>' + esc(f[2]) + '</p>' + (f[3] ? '<pre>' + esc(f[3]) + '</pre><span class="gain">+' + String(f[4]).replace('.', ',') + ' puan</span>' : '<span class="gain">Yerinde</span>');
-    K.play(fix);
+    if (hazir) K.play(fix);
   }
   function engine(i, k) {
     tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
     rows.innerHTML = E[i].map(function (x) { var f = F[x], m = M[f[0]]; return '<button type="button" class="row" data-k="' + x + '"><b class="s-' + f[0] + '" aria-hidden="true">' + m[0] + '</b><span>' + esc(f[1]) + '</span><span>' + m[1] + '</span></button>'; }).join('');
-    K.play(rows); pick(E[i][k == null ? 2 : k]);
+    if (hazir) K.play(rows); pick(E[i][k == null ? 2 : k]);
   }
   function endTour() { touring = false; clearTimeout(tour); fix.setAttribute('aria-live', 'polite'); }
   tabs.forEach(function (t, i) {
@@ -62,7 +72,7 @@
     t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { endTour(); var n = (i + d + tabs.length) % tabs.length; engine(n); tabs[n].focus(); } });
   });
   rows.addEventListener('click', function (e) { var r = e.target.closest('.row'); if (r) { endTour(); pick(r.getAttribute('data-k')); } });
-  engine(0);
+  engine(0); hazir = true;
   K.seen($('.rep'), function () {
     K.count($('.score b'), 1200);
     var steps = [[0, 3], [0, 4], [1, 1], [1, 3], [2, 3], [3, 2]], n = 0;
@@ -76,7 +86,8 @@
   K.seen($('.board'), function (b) { $$('.board__r:not(.board__h)', b).forEach(function (r, i) { $$('span', r).forEach(function (c, k) { K.flap(c, i * 130 + k * 70); }); }); }, 0.25);
 
   // ---- anılma eğilimi (temsilî) ----
-  K.chart($('#egilim'), [{ ad: 'Adı geçti', renk: '#7b3fc4', v: [8, 12, 15, 22, 27, 31] }, { ad: 'Kaynak', renk: '#c2500a', v: [18, 22, 31, 38, 47, 56] }], ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'], { pct: true, title: 'Temsilî aylık anılma ve kaynak oranı', pad: 132 });
+  var cizildi = false, egilim = function () { if (cizildi) return; cizildi = true; K.chart($('#egilim'), [{ ad: 'Adı geçti', renk: '#7b3fc4', v: [8, 12, 15, 22, 27, 31] }, { ad: 'Kaynak', renk: '#c2500a', v: [18, 22, 31, 38, 47, 56] }], ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'], { pct: true, title: 'Temsilî aylık anılma ve kaynak oranı', pad: 132 }); };
+  grafik = egilim; if (erken) egilim(); else bosta(egilim);
 
   // ---- fiyat dönemi ----
   $$('.billing button').forEach(function (b) {

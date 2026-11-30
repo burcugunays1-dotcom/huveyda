@@ -14,7 +14,7 @@
     $$('.nav__links a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); if (a.getAttribute('href') === location.pathname.replace(/\.html$/, '')) a.setAttribute('aria-current', 'page'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { menu(false); burger.focus(); } });
   }
-  if (nav) { var st = function () { nav.classList.toggle('is-stuck', scrollY > 12); }; addEventListener('scroll', st, { passive: true }); st(); }
+  if (nav) { var st = function () { nav.classList.toggle('is-stuck', scrollY > 12); }; addEventListener('scroll', st, { passive: true }); requestAnimationFrame(function () { setTimeout(st, 0); }); }
 
   /** Öğe görünüme ilk girdiğinde bir kez çağırır. */
   function seen(el, fn, t) {
