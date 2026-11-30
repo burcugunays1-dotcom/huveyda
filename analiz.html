@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ücretsiz yapay zekâ görünürlük analizi · Hüveyda</title>
+<meta name="description" content="Alan adınızı yazın: 28 kontrol, 15 bot için kapı kararı, 4 motorun hazırlık yüzdesi ve kopyalanabilir düzeltmeler. Kayıt gerekmez.">
+<link rel="canonical" href="https://huveyda.com.tr/analiz">
+<meta property="og:title" content="Ücretsiz yapay zekâ görünürlük analizi"><meta property="og:description" content="Siteniz ChatGPT, Gemini, Perplexity ve Claude'a ne kadar hazır?"><meta property="og:image" content="https://huveyda.com.tr/kapak.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb31a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://huveyda.com.tr/analiz#sayfa","url":"https://huveyda.com.tr/analiz","name":"Ücretsiz yapay zekâ görünürlük analizi","inLanguage":"tr-TR","dateModified":"2026-11-29","isPartOf":{"@id":"https://huveyda.com.tr/#site"},"mainEntity":{"@id":"https://huveyda.com.tr/analiz#hizmet"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://huveyda.com.tr/"},{"@type":"ListItem","position":2,"name":"Analiz","item":"https://huveyda.com.tr/analiz"}]}},
+{"@type":"Service","@id":"https://huveyda.com.tr/analiz#hizmet","name":"Yapay zekâ görünürlük analizi","serviceType":"GEO analizi","areaServed":"TR","provider":{"@type":"Organization","@id":"https://huveyda.com.tr/#kurum","name":"Hüveyda"},"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="nav no-print"><div class="wrap nav__in"><a class="logo" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav class="nav__links" aria-label="Ana menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/#fiyatlar">Fiyatlar</a><a href="/#iletisim">İletişim</a></nav><button class="nav__burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button></div></header>
+<main id="icerik">
+<section class="ahero no-print">
+  <div class="wrap">
+    <h1>Sitenizi yapay zekâ ajanının gözünden okuyun</h1>
+    <p class="lead">Yapay zekâ görünürlük analizi, sitenizin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya ne kadar hazır olduğunu 28 kontrolle ölçen ücretsiz bir testtir.</p>
+    <form class="scan" id="analiz" action="/analiz" method="get" autocomplete="off" novalidate>
+      <label class="sr" for="site">Web siteniz</label>
+      <div class="scan__box"><input id="site" name="site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr" required><button class="btn" type="submit">Analiz et</button></div>
+      <p class="scan__err" role="alert" hidden></p>
+    </form>
+    <form class="yardim" id="yardim" hidden><p><b id="yardimSite"></b> için sonucu elle hazırlayalım. Nasıl ulaşalım?</p><label>Adınız<input name="ad" required maxlength="80" autocomplete="name"></label><label>Telefon ya da e-posta<input name="iletisim" required maxlength="120"></label><button class="btn">Gönder</button><p>Bilgileriniz yalnız size dönmek için kullanılır. <a href="/kvkk">KVKK metni</a></p><p role="status"></p></form>
+  </div>
+</section>
+
+<section class="result" id="sonuc" hidden>
+  <div class="wrap">
+    <div class="result__progress" id="prog" aria-live="polite">
+      <div class="scanbox"><div class="scanbox__u" id="scanHost"></div><div class="scanbox__l" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div><h2>Siteniz okunuyor</h2>
+      <ol class="steps">
+        <li>Ana sayfa ChatGPT arama botu kimliğiyle açılıyor</li>
+        <li>Claude ve Perplexity botları kapıda deneniyor</li>
+        <li>robots.txt, llms.txt ve site haritası okunuyor</li>
+        <li>Sayfa tiplerinden örnek sayfalar seçiliyor</li>
+        <li>28 kontrol puanlanıyor</li>
+      </ol></div>
+    </div>
+    <div id="rbody" hidden></div>
+  </div>
+</section>
+
+<section class="wrap sitelerim no-print" id="sitelerim" hidden>
+  <div class="sitelerim__h"><h2>Sitelerim</h2><small>Yalnız bu tarayıcıda saklanır</small></div>
+  <div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">Site</th><th scope="col">Puan</th><th scope="col">Kademe</th><th scope="col">Değişim</th><th scope="col">Tarih</th><th><span class="sr">İşlem</span></th></tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+<footer class="foot on-plum no-print"><div class="wrap foot__in"><a class="logo logo--light" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav aria-label="Alt menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/ornek-rapor">Örnek rapor</a><a href="/bot-kaydi">Bot kaydı</a><a href="/#fiyatlar">Fiyatlar</a><a href="/kvkk">KVKK</a></nav><small>© 2026 Hüveyda</small></div></footer>
+<script src="sayfa.js" defer></script>
+<script src="hiz.js" defer></script>
+<script src="rapor.js" defer></script>
+</body>
+</html>

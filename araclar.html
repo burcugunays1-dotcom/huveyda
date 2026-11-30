@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ücretsiz GEO araçları: robots.txt, llms.txt ve şema · Hüveyda</title>
+<meta name="description" content="Yapay zekâ botları için robots.txt denetimi, llms.txt ve JSON-LD şema üretici. Tarayıcınızda çalışır, veri göndermez.">
+<link rel="canonical" href="https://huveyda.com.tr/araclar">
+<meta property="og:title" content="Ücretsiz GEO araçları: robots.txt, llms.txt ve şema"><meta property="og:description" content="Yapay zekâ botları için robots.txt denetimi, llms.txt ve JSON-LD şema üretici. Tarayıcınızda çalışır, veri göndermez."><meta property="og:image" content="https://huveyda.com.tr/kapak.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://huveyda.com.tr/araclar#sayfa", "url": "https://huveyda.com.tr/araclar", "name": "Ücretsiz GEO araçları: robots.txt, llms.txt ve şema", "description": "Yapay zekâ botları için robots.txt denetimi, llms.txt ve JSON-LD şema üretici. Tarayıcınızda çalışır, veri göndermez.", "inLanguage": "tr-TR", "dateModified": "2026-11-29", "isPartOf": {"@id": "https://huveyda.com.tr/#site"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://huveyda.com.tr/"}, {"@type": "ListItem", "position": 2, "name": "Ücretsiz GEO araçları: robots.txt, llms.txt ve şema", "item": "https://huveyda.com.tr/araclar"}]}}</script>
+<meta name="theme-color" content="#ffb31a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="nav no-print"><div class="wrap nav__in"><a class="logo" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav class="nav__links" aria-label="Ana menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/#fiyatlar">Fiyatlar</a><a href="/#iletisim">İletişim</a></nav><button class="nav__burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button></div></header>
+<main id="icerik">
+<section class="ahero no-print"><div class="wrap"><h1>Üç küçük araç, kayıt yok</h1><p class="lead">Bu araçlar tarayıcınızda çalışır; yazdıklarınız hiçbir yere gönderilmez. Sunucu kaydı için <a href="/bot-kaydi">bot kaydı aracına</a> bakın.</p></div></section>
+<section class="wrap result"><div class="tabs atabs" role="tablist" aria-label="Araçlar"><button role="tab" id="t1" aria-controls="a1" aria-selected="true">robots.txt denetimi</button><button role="tab" id="t2" aria-controls="a2" aria-selected="false" tabindex="-1">llms.txt üretici</button><button role="tab" id="t3" aria-controls="a3" aria-selected="false" tabindex="-1">Şema üretici</button></div>
+<div class="duo tool" id="a1" role="tabpanel" aria-labelledby="t1"><div class="lead-form tool__f"><h2 class="full">Hangi bot girebilir?</h2><label class="full">robots.txt içeriği<textarea id="rtxt" rows="12" spellcheck="false">User-agent: *
+Disallow: /admin/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /</textarea></label><label class="full">Denenecek yol<input id="rpath" value="/" spellcheck="false"></label></div><div class="cmp-wrap" id="rout" aria-live="polite"></div></div>
+<div class="duo tool" id="a2" role="tabpanel" aria-labelledby="t2" hidden><form class="lead-form tool__f" id="lform"><h2 class="full">llms.txt taslağı</h2><label class="full">İşletme adı<input name="ad"></label><label class="full">Tek cümlelik özet<input name="ozet" placeholder="X, Y'de Z yapan bir işletmedir."></label><label class="full">Temel bilgiler<textarea name="bilgi" rows="3" placeholder="Bölge, çalışma saati, telefon"></textarea></label><label class="full">Sayfalar, her satırda: Ad | adres | açıklama<textarea name="sayfalar" rows="6" spellcheck="false" placeholder="Fiyatlar | https://siteniz.com.tr/fiyatlar | Güncel fiyat listesi"></textarea></label></form><div class="code tool__o"><pre id="lout"></pre><button class="btn btn--sm" data-copy="lout" type="button">Kopyala</button> <button class="btn btn--line btn--sm" data-save="lout" data-name="llms.txt" type="button">İndir</button></div></div>
+<div class="duo tool" id="a3" role="tabpanel" aria-labelledby="t3" hidden><form class="lead-form tool__f" id="sform"><h2 class="full">JSON-LD şeması</h2><label>Tür<select name="tip"><option value="LocalBusiness">Yerel işletme</option><option value="MovingCompany">Nakliyat</option><option value="Locksmith">Çilingir</option><option value="RecyclingCenter">Hurda, geri dönüşüm</option><option value="HomeAndConstructionBusiness">Ev ve yapı hizmeti</option><option value="AutoRepair">Oto servis</option><option value="RealEstateAgent">Emlak</option><option value="Dentist">Diş kliniği</option><option value="BeautySalon">Güzellik salonu</option><option value="Store">Mağaza</option><option value="Organization">Kurum (adres yok)</option></select></label><label>İşletme adı<input name="ad"></label><label>Site adresi<input name="url" placeholder="https://siteniz.com.tr"></label><label>Telefon<input name="tel" placeholder="+90 5xx xxx xx xx"></label><label>Adres<input name="adres"></label><label>Şehir<input name="sehir"></label><label class="full">Çalışma saati<input name="saat" placeholder="Mo-Sa 09:00-18:00"></label><label class="full">Profil adresleri<textarea name="profil" rows="2" spellcheck="false"></textarea></label><label class="full">Hizmetler, her satırda bir tane<textarea name="hizmet" rows="3"></textarea></label><label class="full">Soru | yanıt, her satırda bir tane<textarea name="sss" rows="3"></textarea></label></form><div class="code tool__o"><pre id="sout"></pre><button class="btn btn--sm" data-copy="sout" type="button">Kopyala</button> <button class="btn btn--line btn--sm" data-save="sout" data-name="sema.html" type="button">İndir</button><p class="fine">Yalnız sayfada da görünen gerçek bilgileri yazın.</p></div></div>
+</section>
+</main>
+<footer class="foot on-plum no-print"><div class="wrap foot__in"><a class="logo logo--light" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav aria-label="Alt menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/ornek-rapor">Örnek rapor</a><a href="/bot-kaydi">Bot kaydı</a><a href="/#fiyatlar">Fiyatlar</a><a href="/kvkk">KVKK</a></nav><small>© 2026 Hüveyda</small></div></footer>
+<script src="sayfa.js" defer></script>
+<script src="araclar.js" defer></script>
+</body>
+</html>

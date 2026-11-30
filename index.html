@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hüveyda · Yapay zekâ sizi öneriyor mu? ChatGPT, Gemini, Perplexity ve Claude görünürlük analizi</title>
+<meta name="description" content="Sitenizi ChatGPT, Gemini, Perplexity ve Claude ajanlarının gözünden ölçün; yanıtlarda anılıp anılmadığınızı takip edin, eksikleri tek tıkla düzeltin ve yeniden ölçün.">
+<link rel="canonical" href="https://huveyda.com.tr/">
+<meta property="og:title" content="Hüveyda · Yapay zekâ görünürlük analizi">
+<meta property="og:description" content="Ücretsiz analiz: 28 kontrol, 4 motor, düzeltme sırası ve örnek kod.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://huveyda.com.tr/kapak.png"><meta property="og:url" content="https://huveyda.com.tr/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb31a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://huveyda.com.tr/#kurum","name":"Hüveyda","url":"https://huveyda.com.tr/"},
+{"@type":"WebSite","@id":"https://huveyda.com.tr/#site","url":"https://huveyda.com.tr/","name":"Hüveyda","inLanguage":"tr-TR","publisher":{"@id":"https://huveyda.com.tr/#kurum"}},
+{"@type":"SoftwareApplication","name":"Hüveyda AI Görünürlük Analizi","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY","description":"Ücretsiz teknik analiz"},"provider":{"@id":"https://huveyda.com.tr/#kurum"}},
+{"@type":"WebPage","@id":"https://huveyda.com.tr/#sayfa","url":"https://huveyda.com.tr/","name":"Hüveyda","inLanguage":"tr-TR","dateModified":"2026-11-29","isPartOf":{"@id":"https://huveyda.com.tr/#site"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://huveyda.com.tr/"}]}},
+{"@type": "FAQPage", "@id": "https://huveyda.com.tr/#sss", "mainEntity": [{"@type": "Question", "name": "AI görünürlüğü nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Markanızın ChatGPT, Gemini, Google'ın yapay zekâ özetleri, Perplexity ve Claude gibi yanıt motorlarının cevaplarında anılması ve kaynak gösterilmesidir."}}, {"@type": "Question", "name": "Ücretsiz analiz neyi ölçer, neyi ölçmez?", "acceptedAnswer": {"@type": "Answer", "text": "Sitenizin yapay zekâ botlarına açık olup olmadığını, metninizin JavaScript olmadan okunup okunmadığını, şemanızı ve içeriğinizin alıntılanmaya hazır olup olmadığını ölçer. Yanıtlarda anılıp anılmadığınızı ölçmez; bu, aylık takibin konusudur."}}, {"@type": "Question", "name": "Puan sıralama tahmini mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Puan, motorların okuduğu sinyallerin ne kadarının yerinde olduğunu gösterir. Bir motorun arama botu robots.txt'te engelliyse o motorun yüzdesi sıfırdır."}}, {"@type": "Question", "name": "Sitemde bir şey değişiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Yalnız herkese açık adresleri okuruz. Düzeltmeleri siz uygularsınız; Büyüme paketinde onayınızla biz uygularız."}}, {"@type": "Question", "name": "llms.txt gerekli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Resmî bir standart değil; bu yüzden puanda ağırlığı düşüktür. Asıl koşul sitenin arama botlarına açık ve dizinde olmasıdır."}}, {"@type": "Question", "name": "Hangi işletmeler için uygun?", "acceptedAnswer": {"@type": "Answer", "text": "Yerel hizmet işletmeleri, e-ticaret ve hizmet siteleri ile birden çok müşteriyi yöneten ajanslar için."}}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a>
+    <nav class="nav__links" aria-label="Ana menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="#fiyatlar">Fiyatlar</a><a href="#iletisim">İletişim</a></nav>
+    <button class="nav__burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="icerik">
+<section class="hero">
+  <div class="wrap">
+    <form id="analiz" action="/analiz" method="get" autocomplete="off" novalidate>
+      <div class="qs" role="group" aria-label="Örnek soru seçin">
+        <button type="button" aria-pressed="true">Bursa'da nakliyat firması?</button><button type="button" aria-pressed="false">Yakınımda çilingir?</button><button type="button" aria-pressed="false">Bakır hurdası kaç lira?</button>
+      </div>
+      <p class="say"><span id="pre">Bursa'da ev taşımak için size</span> <span class="gap"><label class="sr" for="site">Web siteniz</label><input id="site" name="site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr"></span> <span id="post">adresini öneririm.</span></p>
+      <div class="go">
+        <button class="btn" type="submit">Sitemi ölç</button>
+        <div><h1>Yapay zekâ müşterinize sizi önermeye hazır mı?</h1><p>Hüveyda, sitelerin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya ne kadar hazır olduğunu ölçen bir yapay zekâ görünürlük aracıdır. Analiz ücretsizdir, kayıt istemez.</p></div>
+      </div>
+      <p class="err" id="hata" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+<div class="on-plum"><div class="wrap strip"><span>Ölçülen motorlar</span><b>ChatGPT</b><b>Google AI Overviews</b><b>Perplexity</b><b>Claude</b><span>28 kontrol</span><span>15 bot</span></div></div>
+
+<section class="sec" id="rapor">
+  <div class="wrap">
+    <h2>Alacağınız rapor böyle çalışır</h2>
+    <p class="sub">Motor seçin, bir eksiğe tıklayın: neyin bulunduğunu ve kopyalayacağınız düzeltmeyi görürsünüz.</p>
+    <p class="rs-go"><a class="btn btn--line btn--sm" href="/ornek-rapor">Gerçek bir örnek raporu aç</a></p>
+    <div class="rep" data-play>
+      <div class="rep__h"><b>orneksite.com.tr</b><span>28 kontrol</span><span>3 örnek sayfa</span><small>Temsilî rapor</small></div>
+      <div class="rep__b">
+        <div><div class="score"><b>76</b><small>/100</small></div><p class="tier">Açık</p><ul class="lad"><li><i style="--n:1"></i>Kapalı</li><li><i style="--n:2"></i>Aralık</li><li class="on"><i style="--n:3"></i>Açık</li><li><i style="--n:4"></i>Hazır</li></ul></div>
+        <div><div class="tabs" role="tablist" aria-label="Motor"><button role="tab" aria-selected="true">ChatGPT %74</button><button role="tab" aria-selected="false">Google %79</button><button role="tab" aria-selected="false">Perplexity %66</button><button role="tab" aria-selected="false">Claude %72</button></div><div id="rows"></div></div>
+        <div class="fixbox" id="fix" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fark-sec" id="fark">
+  <div class="wrap" >
+    <h2>Çubuğu sürükleyin, düzeltmenin etkisini görün</h2>
+    <p class="sub">Aynı sayfa, aynı firma. Solda düzeltilmiş, sağda ilk hâli.</p>
+    <div class="farkbox" id="anFark" data-puan="62">
+      <div class="fark" style="--x:58%">
+        <div class="fark__p fark__a" aria-hidden="true"><span class="fark__t">İlk hâli</span><h4>Hoş geldiniz</h4><p>Kaliteli ve güvenilir hizmet anlayışımızla sizlere en iyi hizmeti sunmaktan gurur duyuyoruz.</p><h5>Hizmetlerimiz</h5><p>Her türlü taşıma işi profesyonelce yapılır. Detaylı bilgi için arayın.</p><h5>Neden biz</h5><p>Müşteri memnuniyeti önceliğimizdir.</p></div>
+        <div class="fark__p fark__b"><span class="fark__t">Düzeltilmiş</span><h4>Bursa Nilüfer evden eve nakliyat</h4><p>Örnek Nakliyat, Bursa Nilüfer'de evden eve taşımacılık yapan bir nakliyat firmasıdır.</p><h5>2+1 ev taşıma ne kadar sürer?</h5><table><tr><th>Ev</th><th>Süre</th><th>Ekip</th></tr><tr><td>1+1</td><td>3 saat</td><td>3 kişi</td></tr><tr><td>2+1</td><td>5 saat</td><td>4 kişi</td></tr></table><p class="fark__y">Hazırlayan: Ad Soyad, kurucu. Güncelleme: Kasım 2026</p></div>
+        <div class="fark__c" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="58" aria-label="Önce ve sonra karşılaştırması">
+      </div>
+      <div class="fark__s"><p class="fark__n">62</p><p class="fark__k">Açık</p><ul class="fark__l"><li data-p="4">İlk paragraf yanıt veriyor <em>+4</em></li><li data-p="4">Soru başlıkları <em>+4</em></li><li data-p="4">Tablo ve liste <em>+4</em></li><li data-p="4">Yazar görünür <em>+4</em></li><li data-p="4">Güncelleme tarihi <em>+4</em></li><li data-p="2">Kurum şeması <em>+2</em></li></ul><button type="button" class="an-again">Yeniden oynat</button></div>
+    </div>
+    <p class="fine">Temsilî örnek; artışlar puanlamadaki gerçek ağırlıklardır. Puan hazırlığı gösterir.</p>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap"><div class="duo">
+    <div><h2>Yapay zekâ sizi önermek için önce okumak ister</h2><p class="sub">Kim olduğunuzu, nerede ne yaptığınızı ve bunu kimin söylediğini sayfada açıkça bulamazsa ya tahmin eder ya da sizi atlar.</p></div>
+    <ul class="lines" data-play>
+      <li><h3>İlk paragraf soruya yanıt verir</h3><p>“Hoş geldiniz” yerine kim, nerede, ne yapar cümlesi.</p></li>
+      <li><h3>Fiyat, bölge ve süre yazılıdır</h3><p>Alıntılanabilecek somut olgular, güncellenme tarihiyle.</p></li>
+      <li><h3>İçeriğin sahibi bellidir</h3><p>Gerçek ad, unvan ve deneyim; hem metinde hem şemada.</p></li>
+      <li><h3>Şema sayfayla aynı şeyi söyler</h3><p>LocalBusiness, Service, Product, FAQPage ve BreadcrumbList.</p></li>
+    </ul>
+    </div>
+    <div class="an" id="anOku" role="group" aria-label="Temsilî anlatım: bir bot sayfayı okuyor">
+      <div class="an-h"><h3>Bot sayfanızda ne okur, neyi okuyamaz?</h3><button type="button" class="an-again">Yeniden oynat</button></div>
+      <div class="an-oku">
+        <div class="an-page">
+          <div class="an-bar" aria-hidden="true"><i></i><i></i><i></i><span>orneknakliyat.com</span></div>
+          <p class="an-t is-seen" data-oku="0">Örnek Nakliyat</p>
+          <p class="is-seen" data-oku="1">Bursa Nilüfer'de evden eve taşımacılık yapan bir nakliyat firmasıdır.</p>
+          <p class="is-no is-seen" data-oku="2"><b>Fiyatlar</b><small>JavaScript ile sonradan yükleniyor</small></p>
+          <p class="is-no an-img is-seen" data-oku="3"><b>0224 000 00 00</b><small>telefon görselin içinde</small></p>
+          <p class="is-seen" data-oku="4">Asansörlü taşıma, paketleme ve eşya depolama.</p>
+          <p class="is-no is-seen" data-oku="5"><b>Hazırlayan</b><small>yazılmamış</small></p>
+          <div class="an-bot" aria-hidden="true">arama botu</div>
+        </div>
+        <div><p class="an-ft">Botun çıkardığı bilgi</p><ul class="an-facts"><li class="is-in"><span>İşletme</span><b>Örnek Nakliyat</b></li><li class="is-in"><span>Ne yapar, nerede</span><b>Evden eve nakliyat, Nilüfer</b></li><li class="is-in no"><span>Fiyat</span><b>okunamadı</b></li><li class="is-in no"><span>Telefon</span><b>okunamadı</b></li><li class="is-in"><span>Hizmetler</span><b>Asansör, paketleme, depo</b></li><li class="is-in no"><span>Kim söylüyor</span><b>belirsiz</b></li></ul><p class="an-sum is-in">6 bilginin 3 tanesi okunabildi. Yanıt da yalnız bu üçünden yazılır.</p></div>
+      </div>
+      <p class="fine">Temsilî anlatım.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-plum" id="botlar">
+  <div class="wrap">
+    <h2>Hangi bot girdi, hangisi geri çevrildi?</h2>
+    <p class="sub">15 botun robots.txt kararını okuruz; ChatGPT, Claude ve Perplexity'nin arama botlarıyla kapıyı canlı deneriz.</p>
+    <div class="board" role="table" aria-label="Temsilî bot tablosu">
+      <div class="board__r board__h" role="row"><span role="columnheader">Bot</span><span role="columnheader">Nereden</span><span role="columnheader">Yanıt</span><span role="columnheader">Durum</span></div>
+      <div class="board__r" role="row"><span role="cell">OAI-SearchBot</span><span role="cell">ChatGPT arama</span><span role="cell">200</span><span role="cell" class="go-in">Girdi</span></div>
+      <div class="board__r" role="row"><span role="cell">Claude-SearchBot</span><span role="cell">Claude web araması</span><span role="cell">403</span><span role="cell" class="go-out">Geri çevrildi</span></div>
+      <div class="board__r" role="row"><span role="cell">PerplexityBot</span><span role="cell">Perplexity yanıtları</span><span role="cell">200</span><span role="cell" class="go-in">Girdi</span></div>
+      <div class="board__r" role="row"><span role="cell">Googlebot</span><span role="cell">Google ve AI Overviews</span><span role="cell">–</span><span role="cell" class="go-in">İzinli</span></div>
+      <div class="board__r" role="row"><span role="cell">Google-Extended</span><span role="cell">Gemini uygulaması</span><span role="cell">–</span><span role="cell" class="go-out">robots.txt engeli</span></div>
+    </div>
+    <p class="fine">Temsilî tablo. Kendi sitenizin tablosu ücretsiz raporda.</p>
+  </div>
+</section>
+
+<section class="sec" id="nasil">
+  <div class="wrap">
+    <h2>Bir botun sitenizdeki yolu dört duraktan geçer</h2>
+    <ol class="route" data-play><li><h3>Kapı</h3><p>robots.txt ve güvenlik duvarı geçiş veriyor mu?</p></li><li><h3>Okuma</h3><p>Metin JavaScript çalışmadan görünüyor mu?</p></li><li><h3>Anlama</h3><p>Şema, yazar ve olgular açık mı?</p></li><li><h3>Kaynak</h3><p>İçerik yanıtta alıntılanmaya hazır mı?</p></li></ol>
+  </div>
+</section>
+
+<section class="sec" id="hiz">
+  <div class="wrap">
+    <h2>Ana sayfanız Google PageSpeed'de kaç alıyor?</h2>
+    <p class="sub">Telefon ve masaüstü puanı, yüklenme süreleri ve en çok kazandıracak düzeltmeler. Sonuç doğrudan Google'dan gelir.</p>
+    <form class="kars hizform" id="hizform" autocomplete="off" novalidate><label>Siteniz<input name="site" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr"></label><button class="btn">Hızı ölç</button></form>
+    <p class="err" id="hizhata" role="alert" hidden></p>
+    <div id="hizkutu" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec tint" id="anilma">
+  <div class="wrap">
+    <h2>Her ay sorup adınızın geçtiği yanıtları sayarız</h2>
+    <p class="sub">Müşterinizin soracağı sorular hizmet ve bölgenize göre hazırlanır; motorlara sorulur, yanıtta adınız ve siteniz aranır.</p>
+    <div class="an yn" id="anYanit" role="group" aria-label="Temsilî anlatım: yapay zekâ yanıtı nasıl oluşur">
+      <div class="an-h"><div class="yn-tabs" role="group" aria-label="Durum seçin"><button type="button" aria-pressed="true">Düzeltmeden önce</button><button type="button" aria-pressed="false">Düzelttikten sonra</button></div><button type="button" class="an-again">Yeniden oynat</button></div>
+      <div class="yn-b">
+        <div><p class="yn-q"><span>Nilüfer'de evden eve nakliyat için kimi önerirsin?</span></p><p class="yn-a"><span class="is-in" data-k>Nilüfer'de 2+1 ev taşıma genellikle 5 saat sürüyor<sup>1</sup>.</span> <span class="is-in" data-k>Fiyat kat ve eşya miktarına göre değişiyor<sup>2</sup>.</span> <span class="is-in" data-k>Süre ve ekip bilgisini açıkça yazan <b class="yn-gap"></b> sitesine bakabilirsiniz.</span></p></div>
+        <ol class="yn-src"><li class="is-in"><i>1</i>rehber-sitesi.com</li><li class="is-in"><i>2</i>rakip-a.com</li><li class="is-in"><i>3</i>rakip-b.com.tr</li><li class="is-in"><i>4</i>forum-sitesi.com</li><li class="is-in" data-biz><i>5</i>orneknakliyat.com</li></ol>
+      </div>
+      <p class="yn-note is-in" aria-live="polite">Dört kaynakta adınız yok; motor sizi bilmediği için yanıtta da yoksunuz.</p>
+      <p class="fine">Temsilî anlatım; motorların gerçek yanıtı değildir.</p>
+    </div>
+    <div class="trend"><div id="egilim"></div></div>
+    <div class="cmp-wrap matrix" data-play><table class="cmp">
+      <thead><tr><th scope="col">Soru</th><th scope="col">ChatGPT</th><th scope="col">Gemini</th><th scope="col">Perplexity</th><th scope="col">Claude</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bursa'da güvenilir hurdacı hangileri?</th><td><span class="pill pill--a">adı geçti</span></td><td><span class="pill pill--k">kaynak</span></td><td><span class="pill">henüz yok</span></td><td><span class="pill pill--a">adı geçti</span></td></tr>
+        <tr><th scope="row">1 kg bakır hurdası kaç TL?</th><td><span class="pill pill--k">kaynak</span></td><td><span class="pill pill--k">kaynak</span></td><td><span class="pill pill--k">kaynak</span></td><td><span class="pill">henüz yok</span></td></tr>
+        <tr><th scope="row">Kestel'de hurdacı arıyorum</th><td><span class="pill">henüz yok</span></td><td><span class="pill pill--a">adı geçti</span></td><td><span class="pill">henüz yok</span></td><td><span class="pill">henüz yok</span></td></tr>
+      </tbody></table></div>
+    <p class="fine">Temsilî örnek. Ölçüm motorların API'leriyle yapılır; uygulamalardaki yanıtlarla birebir aynı olmayabilir.</p>
+  </div>
+</section>
+
+<section class="sec on-plum" id="reklam"><div class="wrap duo">
+  <div><h2>Reklam da veriyorsanız tıklarınızı kim yapıyor?</h2><p class="sub">Rakip tıkları ve tıklama programları bütçeyi müşteriden önce bitirebilir. Belirtileri öğrenin, sunucu kaydınızı tarayıcınızda ücretsiz inceleyin.</p><p class="rs-go"><a class="btn btn--sun" href="/reklam-saldirilari">Reklam saldırılarını gör</a><a class="btn btn--line" href="https://anticlick.com.tr/" target="_blank" rel="noopener">AntiClick'e git</a></p></div>
+  <figure class="rs-fig"><a href="/reklam-saldirilari#anticlick"><img src="anticlick-ana-sayfa.webp" width="1280" height="712" loading="lazy" alt="AntiClick ana sayfası, Google Ads saldırı engelleme yazılımı"></a><figcaption>AntiClick, aynı ekibin reklam koruma yazılımıdır. Görseldeki sayılar temsilîdir.</figcaption></figure>
+</div></section>
+
+<section class="sec" id="ajanslar">
+  <div class="wrap duo">
+    <h2>Müşterinize rakamlı yanıt verin</h2>
+    <ul class="lines" data-play>
+      <li><h3>Kendi adınızla PDF</h3><p>Firma adınızı ve logonuzu ekleyip raporu kaydedin.</p></li>
+      <li><h3>Paylaşılabilir bağlantı</h3><p>Rapor 90 gün açık kalır, arama motorlarına kapalıdır.</p></li>
+      <li><h3>Rakip karşılaştırması</h3><p>Müşterinizi iki rakibiyle <a href="/karsilastir">aynı kontrollerde yan yana</a> görün.</p></li>
+      <li><h3>Müşteriye özel takip sayfası</h3><p>Haftalık puan seyri ve anılma sonuçları tek gizli bağlantıda.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec tint" id="fiyatlar">
+  <div class="wrap">
+    <h2>Ücretsiz ölçün, gerekirse devam edin</h2>
+    <div class="billing" role="group" aria-label="Ödeme dönemi"><button class="is-on" data-bill="ay" aria-pressed="true">Aylık</button><button data-bill="yil" aria-pressed="false">Yıllık, 2 ay hediye</button></div>
+    <div class="plans" data-play>
+      <article class="plan" data-ad="Tarama"><h3>Tarama</h3><p class="plan__p"><b>₺0</b></p><p class="plan__d">Tek seferlik teknik rapor</p><ul><li>28 kontrol, 4 motor yüzdesi</li><li>Düzeltme sırası ve örnek kod</li><li>PDF ve paylaşım bağlantısı</li></ul><a class="btn btn--line" href="/analiz">Sitemi ölç</a></article>
+      <article class="plan" data-ad="Yerel"><h3>Yerel</h3><p class="plan__p"><b data-ay="₺1.490" data-yil="₺1.240">₺1.490</b> /ay</p><p class="plan__d">Tek işletme, tek site</p><ul><li>Aylık anılma ölçümü: 20 soru, 4 motor</li><li>Rakip kaynak listesi</li><li>Haftalık puan takibi ve takip sayfası</li><li>Aylık rapor</li></ul><a class="btn btn--line" href="#iletisim">Yerel'i isteyin</a></article>
+      <article class="plan plan--hot" data-ad="Büyüme"><h3>Büyüme <span class="badge">Önerilen</span></h3><p class="plan__p"><b data-ay="₺3.900" data-yil="₺3.250">₺3.900</b> /ay</p><p class="plan__d">Uyguladığımız paket</p><ul><li>Yerel paketteki her şey</li><li>50 soru, haftalık ölçüm</li><li>Düzeltmeleri biz uygular, yeniden ölçeriz</li><li>Fırsat soruları için içerik</li></ul><a class="btn" href="#iletisim">Görüşme ayarlayın</a></article>
+      <article class="plan" data-ad="Ajans"><h3>Ajans</h3><p class="plan__p"><b data-ay="₺7.900" data-yil="₺6.580">₺7.900</b> /ay</p><p class="plan__d">10 siteye kadar</p><ul><li>10 site için aylık anılma ölçümü</li><li>Logonuzla PDF rapor</li><li>Düzeltme paketleri</li><li>Öncelikli destek</li></ul><a class="btn btn--line" href="#iletisim">Teklif isteyin</a></article>
+    </div>
+    <p class="fine">Fiyatlara KDV dahil değildir.</p>
+  </div>
+</section>
+
+<section class="sec" id="rehber"><div class="wrap duo"><div><h2>Önce öğrenin, sonra karar verin</h2><p class="sub">Kaynaklı kısa rehberler ve tarayıcıda çalışan ücretsiz araçlar.</p><p class="rs-go"><a class="btn btn--line btn--sm" href="/rehber">Bütün rehber</a></p></div><ul class="lines" data-play><li><h3><a href="/rehber-chatgpt-neden-onermiyor">ChatGPT firmamı neden önermiyor?</a></h3><p>Sırayla bakılacak beş neden.</p></li><li><h3><a href="/rehber-yapay-zeka-botlari">Hangi yapay zekâ botuna izin vermeli?</a></h3><p>Arama, kullanıcı ve eğitim botları tablosu.</p></li><li><h3><a href="/bot-kaydi">ChatGPT sitenize geliyor mu?</a></h3><p>Sunucu kaydınızı tarayıcıda inceleyin.</p></li></ul></div></section>
+
+<section class="sec" id="sss">
+  <div class="wrap duo">
+    <h2>Sık sorulan sorular</h2>
+    <div class="faq">
+      <details open><summary>AI görünürlüğü nedir?</summary><p>Markanızın ChatGPT, Gemini, Google'ın yapay zekâ özetleri, Perplexity ve Claude gibi yanıt motorlarının cevaplarında anılması ve kaynak gösterilmesidir.</p></details>
+      <details><summary>Ücretsiz analiz neyi ölçer, neyi ölçmez?</summary><p>Sitenizin yapay zekâ botlarına açık olup olmadığını, metninizin JavaScript olmadan okunup okunmadığını, şemanızı ve içeriğinizin alıntılanmaya hazır olup olmadığını ölçer. Yanıtlarda anılıp anılmadığınızı ölçmez; bu, aylık takibin konusudur.</p></details>
+      <details><summary>Puan sıralama tahmini mi?</summary><p>Hayır. Puan, motorların okuduğu sinyallerin ne kadarının yerinde olduğunu gösterir. Bir motorun arama botu robots.txt'te engelliyse o motorun yüzdesi sıfırdır.</p></details>
+      <details><summary>Sitemde bir şey değişiyor mu?</summary><p>Hayır. Yalnız herkese açık adresleri okuruz. Düzeltmeleri siz uygularsınız; Büyüme paketinde onayınızla biz uygularız.</p></details>
+      <details><summary>llms.txt gerekli mi?</summary><p>Resmî bir standart değil; bu yüzden puanda ağırlığı düşüktür. Asıl koşul sitenin arama botlarına açık ve dizinde olmasıdır.</p></details>
+      <details><summary>Hangi işletmeler için uygun?</summary><p>Yerel hizmet işletmeleri, e-ticaret ve hizmet siteleri ile birden çok müşteriyi yöneten ajanslar için.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta" id="iletisim">
+  <div class="wrap duo">
+    <div><h2>Boşluğu birlikte dolduralım</h2><p class="sub">Anılma takibi, düzeltme ya da ajans paketi için yazın.</p></div>
+    <form class="lead-form" id="talep">
+      <label>Adınız<input name="ad" required maxlength="80" autocomplete="name"></label>
+      <label>Telefon ya da e-posta<input name="iletisim" required maxlength="120"></label>
+      <label>Web siteniz<input name="site" maxlength="120"></label>
+      <label>Paket<select name="paket"><option>Karar vermedim</option><option>Yerel</option><option>Büyüme</option><option>Ajans</option></select></label>
+      <label class="full">Mesajınız<textarea name="mesaj" rows="3" maxlength="1500"></textarea></label>
+      <p class="full">Bilgileriniz yalnız size dönüş yapmak için kullanılır. <a href="/kvkk">KVKK aydınlatma metni</a></p>
+      <button class="btn full">Gönder</button>
+      <p class="full" role="status" id="talepSonuc"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-plum"><div class="wrap foot__in"><a class="logo logo--light" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav aria-label="Alt menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/ornek-rapor">Örnek rapor</a><a href="/bot-kaydi">Bot kaydı</a><a href="#fiyatlar">Fiyatlar</a><a href="/kvkk">KVKK</a></nav><small>© 2026 Hüveyda</small></div></footer>
+<script src="sayfa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="anim.js" defer></script>
+<script src="hiz.js" defer></script>
+</body>
+</html>

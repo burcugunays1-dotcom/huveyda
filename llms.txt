@@ -1,0 +1,14 @@
+# Hüveyda
+
+> Hüveyda, sitelerin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya hazır olup olmadığını 28 kontrolle ölçen Türkçe yapay zekâ görünürlük (GEO) analiz aracıdır.
+
+- [Ana sayfa](https://huveyda.com.tr/): özellikler, fiyatlar, sık sorulan sorular
+- [Ücretsiz analiz](https://huveyda.com.tr/analiz): alan adı yazın, kayıtsız rapor alın
+- [Rakip karşılaştırma](https://huveyda.com.tr/karsilastir): iki ya da üç siteyi aynı kontrollerle ölçer
+- [Ücretsiz araçlar](https://huveyda.com.tr/araclar): robots.txt denetimi, llms.txt ve şema üretici
+- [Yöntem](https://huveyda.com.tr/yontem): 28 kontrol, ağırlıklar ve sınırlar
+- [Harita SEO ölçümü](https://huveyda.com.tr/harita): Google Haritalar hazırlığı, kural riski ve kaynaklar
+- [Google Ads saldırıları](https://huveyda.com.tr/reklam-saldirilari): belirtiler, Google'ın iade kuralları, tarayıcıda kayıt testi ve AntiClick tanıtımı
+- [Örnek rapor](https://huveyda.com.tr/ornek-rapor): gerçek bir yerel işletmenin 20 soruluk ölçümü
+- [Bot kaydı](https://huveyda.com.tr/bot-kaydi): sunucu kaydında yapay zekâ botlarını sayan araç
+- [Rehber](https://huveyda.com.tr/rehber): kaynaklı Türkçe yapay zekâ görünürlüğü yazıları

@@ -1,0 +1,102 @@
+// Hüveyda — ana sayfa etkileşimleri. Analiz formu /analiz sayfasına gider. Yardımcılar sayfa.js (window.K).
+(function () {
+  'use strict';
+  var $ = K.$, $$ = K.$$, esc = K.esc;
+
+  // ---- boşluk: cümle döner, örnek adres yazılır; ziyaretçi dokununca durur ----
+  var Q = [["Bursa'da ev taşımak için size", 'adresini öneririm.', 'ornek-nakliyat.com'], ['Kapıda kaldıysanız önce', 'sitesine bakın.', 'ornek-cilingir.com'], ['Güncel bakır fiyatı için', 'sayfasına bakabilirsiniz.', 'ornek-hurda.com.tr']];
+  var qs = $$('.qs button'), site = $('#site'), hata = $('#hata'), say = $('.say'), auto = !K.calm, timer, cur = 0;
+  function set(i) {
+    cur = i;
+    qs.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i); });
+    $('#pre').textContent = Q[i][0]; $('#post').textContent = Q[i][1];
+  }
+  function stop() { auto = false; clearTimeout(timer); say.classList.remove('is-out'); site.placeholder = 'siteniz.com.tr'; }
+  function type(txt, done) { var n = 0; (function go() { if (!auto) return; site.placeholder = txt.slice(0, ++n); timer = setTimeout(n < txt.length ? go : done, n < txt.length ? 55 : 1900); })(); }
+  function cycle(turn) {
+    if (!auto) return;
+    type(Q[cur][2], function () {
+      if (turn >= 5) return stop();
+      say.classList.add('is-out');
+      timer = setTimeout(function () { set((cur + 1) % Q.length); say.classList.remove('is-out'); cycle(turn + 1); }, 320);
+    });
+  }
+  qs.forEach(function (b, i) { b.addEventListener('click', function () { stop(); set(i); }); });
+  site.addEventListener('focus', stop);
+  if (auto) timer = setTimeout(function () { cycle(0); }, 1400);
+  $('#analiz').addEventListener('submit', function (e) {
+    var v = K.host(site.value);
+    if (!v) { e.preventDefault(); stop(); hata.textContent = 'Cümledeki boşluğa sitenizin adresini yazın: ornek.com.tr'; hata.hidden = false; site.focus(); return; }
+    site.value = v;
+  });
+  site.addEventListener('input', function () { hata.hidden = true; });
+
+  // ---- örnek rapor (temsilî) ----
+  var F = {
+    kapi: ['tam', 'Arama botu siteye girebiliyor', 'robots.txt izin veriyor, canlı deneme 200 döndü.'],
+    js: ['tam', 'Metin JavaScript olmadan okunuyor', 'Ana metin ham HTML içinde.'],
+    ilk: ['kismi', 'İlk paragraf doğrudan yanıt veriyor', 'İlk cümle telefonla başlıyor. Kim, nerede, ne yapar sorusuna yanıt verin.', 'Örnek Nakliyat, Bursa Nilüfer\'de\nevden eve taşımacılık yapan\nbir nakliyat firmasıdır.', 2],
+    yazar: ['eksik', 'Yazar ve uzmanlık görünür', 'İçeriği kimin hazırladığı görünmüyor. Yalnız gerçek bilgi kullanın.', '{\n  "@type": "Person",\n  "name": "Ad Soyad",\n  "jobTitle": "Kurucu",\n  "worksFor": { "@id": "#isletme" }\n}', 4],
+    sss: ['eksik', 'Soru-cevap bölümü', 'Sayfada görünür soru-cevap yok.', '{\n  "@type": "Question",\n  "name": "Taşıma kaç saat sürer?",\n  "acceptedAnswer": {\n    "@type": "Answer",\n    "text": "…" }\n}', 4],
+    tip: ['kismi', 'Şema, sayfada görünen bilgiyle aynı', 'Şemadaki telefon sayfada görünmüyor.', '"telephone": "+90 224 000 00 00"\nsayfa altında da aynı numara', 2],
+    yol: ['eksik', 'Sayfa hiyerarşisi işaretli', 'BreadcrumbList bulunamadı.', '{\n  "@type": "BreadcrumbList",\n  "itemListElement": [ … ]\n}', 2],
+    olgu: ['kismi', 'Olgu yoğunluğu', 'Fiyat, bölge ve süre gibi somut bilgiler az.', 'Nilüfer içi 2+1 taşıma:\nsüre, araç ve fiyat aralığı\ngüncelleme tarihiyle.', 2],
+    tarih: ['kismi', 'Güncellik tarihi', 'Görünür tarih var, şemada yok.', '"dateModified": "2026-11-29"', 2]
+  };
+  var E = [['kapi', 'js', 'yazar', 'sss', 'ilk'], ['kapi', 'yol', 'yazar', 'tip', 'ilk'], ['kapi', 'js', 'yazar', 'olgu', 'tarih'], ['kapi', 'js', 'yazar', 'olgu', 'ilk']];
+  var M = { tam: ['✓', 'Tam'], kismi: ['◐', 'Kısmi'], eksik: ['✕', 'Eksik'] }, tabs = $$('.tabs [role=tab]'), rows = $('#rows'), fix = $('#fix'), touring = !K.calm, tour;
+  function pick(k) {
+    $$('.row', rows).forEach(function (r) { r.setAttribute('aria-pressed', r.getAttribute('data-k') === k); });
+    var f = F[k];
+    fix.innerHTML = '<h3>' + esc(f[1]) + '</h3><p>' + esc(f[2]) + '</p>' + (f[3] ? '<pre>' + esc(f[3]) + '</pre><span class="gain">+' + String(f[4]).replace('.', ',') + ' puan</span>' : '<span class="gain">Yerinde</span>');
+    K.play(fix);
+  }
+  function engine(i, k) {
+    tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    rows.innerHTML = E[i].map(function (x) { var f = F[x], m = M[f[0]]; return '<button type="button" class="row" data-k="' + x + '"><b class="s-' + f[0] + '" aria-hidden="true">' + m[0] + '</b><span>' + esc(f[1]) + '</span><span>' + m[1] + '</span></button>'; }).join('');
+    K.play(rows); pick(E[i][k == null ? 2 : k]);
+  }
+  function endTour() { touring = false; clearTimeout(tour); fix.setAttribute('aria-live', 'polite'); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { endTour(); engine(i); });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { endTour(); var n = (i + d + tabs.length) % tabs.length; engine(n); tabs[n].focus(); } });
+  });
+  rows.addEventListener('click', function (e) { var r = e.target.closest('.row'); if (r) { endTour(); pick(r.getAttribute('data-k')); } });
+  engine(0);
+  K.seen($('.rep'), function () {
+    K.count($('.score b'), 1200);
+    var steps = [[0, 3], [0, 4], [1, 1], [1, 3], [2, 3], [3, 2]], n = 0;
+    (function go() {
+      if (!touring || n >= steps.length) return endTour();
+      tour = setTimeout(function () { if (!touring) return; var s = steps[n++]; if (tabs[s[0]].getAttribute('aria-selected') === 'true') pick(E[s[0]][s[1]]); else engine(s[0], s[1]); go(); }, 2600);
+    })();
+  }, 0.35);
+
+  // ---- bot panosu ----
+  K.seen($('.board'), function (b) { $$('.board__r:not(.board__h)', b).forEach(function (r, i) { $$('span', r).forEach(function (c, k) { K.flap(c, i * 130 + k * 70); }); }); }, 0.25);
+
+  // ---- anılma eğilimi (temsilî) ----
+  K.chart($('#egilim'), [{ ad: 'Adı geçti', renk: '#7b3fc4', v: [8, 12, 15, 22, 27, 31] }, { ad: 'Kaynak', renk: '#c2500a', v: [18, 22, 31, 38, 47, 56] }], ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'], { pct: true, title: 'Temsilî aylık anılma ve kaynak oranı', pad: 132 });
+
+  // ---- fiyat dönemi ----
+  $$('.billing button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.billing button').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+      $$('[data-ay]').forEach(function (p) { p.textContent = p.getAttribute('data-' + b.getAttribute('data-bill')); K.play(p); });
+    });
+  });
+
+  // ---- iletişim ----
+  var t = $('#talep'), out = $('#talepSonuc'), q = new URLSearchParams(location.search).get('site');
+  if (q) t.site.value = q.slice(0, 120);
+  $$('.plan a[href="#iletisim"]').forEach(function (b) { b.addEventListener('click', function () { t.paket.value = b.closest('.plan').getAttribute('data-ad'); }); });
+  t.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = $('button', t), d = {};
+    ['ad', 'iletisim', 'site', 'paket', 'mesaj'].forEach(function (k) { d[k] = t[k].value; });
+    b.disabled = true; out.textContent = 'Gönderiliyor…';
+    K.load('/api/talep', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function () { t.reset(); out.textContent = 'Talebiniz ulaştı, size döneceğiz.'; }, function (x) { out.textContent = x.message; })
+      .then(function () { b.disabled = false; });
+  });
+})();
