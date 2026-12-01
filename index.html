@@ -11,10 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://huveyda.com.tr/kapak.png"><meta property="og:url" content="https://huveyda.com.tr/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffb31a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=5ea72884" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=290b9e3d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://huveyda.com.tr/#kurum","name":"Hüveyda","url":"https://huveyda.com.tr/","logo":"https://huveyda.com.tr/favicon.svg","email":"burcugunays1@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"burcugunays1@gmail.com","availableLanguage":"tr"}},
@@ -37,21 +37,49 @@
 
 <main id="icerik" class="ana">
 <section class="hero">
-  <div class="wrap">
-    <form id="analiz" action="/analiz" method="get" autocomplete="off" novalidate>
-      <div class="qs" role="group" aria-label="Örnek soru seçin">
-        <button type="button" aria-pressed="true">Bursa'da nakliyat firması?</button><button type="button" aria-pressed="false">Yakınımda çilingir?</button><button type="button" aria-pressed="false">Bakır hurdası kaç lira?</button>
+  <div class="wrap hero__in">
+    <div class="hero__t">
+      <h1>Google'da bulunun, yapay zekâ yanıtında önerilin</h1>
+      <p>Hüveyda, işletmeler için SEO ve GEO hizmetidir. Sitenizin Google'da ve ChatGPT, Gemini, Perplexity, Claude yanıtlarında neden görünmediğini ölçer, eksikleri düzeltir ve sonucu her ay yeniden ölçeriz.</p>
+      <div class="hero__b"><a class="btn" href="#iletisim">Tanışalım</a><a class="btn btn--line" href="#biz">Ne yapıyoruz?</a></div>
+    </div>
+    <form id="analiz" class="hero__k" action="/analiz" method="get" autocomplete="off" novalidate>
+      <div class="qs" role="group" aria-label="Neyi ölçelim?">
+        <button type="button" data-tip="site" aria-pressed="true">Web sitesi</button><button type="button" data-tip="sosyal" aria-pressed="false">Sosyal medya</button><button type="button" data-tip="marka" aria-pressed="false">Marka adı</button>
       </div>
-      <p class="say"><span id="pre">Bursa'da ev taşımak için size</span> <span class="gap"><label class="sr" for="site">Web siteniz</label><input id="site" name="site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr"></span> <span id="post">adresini öneririm.</span></p>
-      <div class="go">
-        <button class="btn" type="submit">Sitemi ölç</button>
-        <div><h1>Yapay zekâ müşterinize sizi önermeye hazır mı?</h1><p>Hüveyda, sitelerin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya ne kadar hazır olduğunu ölçen bir yapay zekâ görünürlük aracıdır. Analiz ücretsizdir, kayıt istemez.</p></div>
-      </div>
+      <p class="say"><span id="pre">Bursa'da ev taşımak için size</span> <span class="gap"><label class="sr" for="site">Siteniz, hesabınız ya da marka adınız</label><input id="site" name="site" type="text" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr"></span> <span id="post">adresini öneririm.</span></p>
+      <div class="go"><button class="btn" type="submit">Ölç</button><p id="ipucu">Boşluğa sitenizi yazın. Ücretsiz, kayıt istemez.</p></div>
       <p class="err" id="hata" role="alert" hidden></p>
     </form>
   </div>
 </section>
 <div class="on-plum"><div class="wrap strip"><span>Ölçülen motorlar</span><b>ChatGPT</b><b>Google AI Overviews</b><b>Perplexity</b><b>Claude</b><span>28 kontrol</span><span>15 bot</span></div></div>
+
+<section class="sec" id="biz">
+  <div class="wrap biz">
+    <div><h2>Hüveyda, görünür demektir</h2><p class="sub">Farsçadan dilimize geçmiş eski bir sözcük: açık, belli, göz önünde. İşimiz de bu. Aranan işletmeyi, arayanın baktığı yere taşımak.</p></div>
+    <div class="biz__m"><p>İnsanlar artık yalnız sonuç listesine bakmıyor, soruyu doğrudan yapay zekâya soruyor ve çoğu zaman tek bir yanıt okuyor. O yanıtta adınız geçmiyorsa iyi iş yapmanız yetmiyor, kimse sizi görmüyor.</p><p>Biz tahminle değil ölçümle çalışırız. Önce sitenizi botların gözünden okur, neyin eksik olduğunu kanıtıyla gösterir, sonra sırayla düzeltiriz.</p></div>
+    <ol class="biz__l" data-play>
+      <li><h3>Ölçeriz</h3><p>28 kontrol, 15 bot ve dört yapay zekâ motoru. Raporda her puanın dayanağı yazar.</p></li>
+      <li><h3>Düzeltiriz</h3><p>Site altyapısı, şema, içerik ve Google Haritalar kaydı. Hazır dosyaları verir ya da sizin yerinize uygularız.</p></li>
+      <li><h3>Takip ederiz</h3><p>Müşterinizin soracağı soruları motorlara sorar, adınızın geçtiği yanıtları her ay sayarız.</p></li>
+    </ol>
+    <p class="fine biz__f">Sıralama ya da anılma sözü vermeyiz; bunu kimse dürüstçe veremez. Neyin değiştiğini rakamla gösteririz.</p>
+  </div>
+</section>
+
+<section class="sec tint" id="platformlar">
+  <div class="wrap">
+    <h2>Görünür olmanız gereken yerler</h2>
+    <p class="sub">Müşteriniz soruyu buralarda sorar, yanıtı buralarda okur. Ölçümü ve düzeltmeyi bu alanlara göre planlarız.</p>
+    <div class="pl">
+      <div><h3>Arama ve yapay zekâ</h3><ul><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#google"/></svg>Google</li><li class="pl__y">ChatGPT</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#googlegemini"/></svg>Gemini</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#claude"/></svg>Claude</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#perplexity"/></svg>Perplexity</li><li class="pl__y">Copilot</li></ul></div>
+      <div><h3>Sosyal medya</h3><ul><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#instagram"/></svg>Instagram</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#facebook"/></svg>Facebook</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#youtube"/></svg>YouTube</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#tiktok"/></svg>TikTok</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#x"/></svg>X</li><li class="pl__y">LinkedIn</li></ul></div>
+      <div><h3>Harita, hız ve bilgi</h3><ul><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#googlemaps"/></svg>Google Haritalar</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#pagespeedinsights"/></svg>PageSpeed Insights</li><li><svg aria-hidden="true"><use href="logolar.svg?v=0447f12b#wikidata"/></svg>Wikidata</li></ul></div>
+    </div>
+    <p class="fine">Adlar ve logolar sahiplerine aittir; bu kurumlarla ortaklığımız yoktur.</p>
+  </div>
+</section>
 
 <section class="sec" id="rapor">
   <div class="wrap">
@@ -239,9 +267,10 @@
 </main>
 
 <footer class="foot on-plum"><div class="wrap foot__in"><a class="logo logo--light" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav aria-label="Alt menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/ornek-rapor">Örnek rapor</a><a href="/bot-kaydi">Bot kaydı</a><a href="#fiyatlar">Fiyatlar</a><a href="/hakkimizda">Hakkımızda</a><a href="/kvkk">KVKK</a></nav><small>© 2026 Hüveyda</small></div></footer>
-<script src="sayfa.js" defer></script>
-<script src="app.js" defer></script>
-<script src="anim.js" defer></script>
-<script src="hiz.js" defer></script>
+<script src="sayfa.js?v=e0bcf183" defer></script>
+<script src="kimlik.js?v=2ae78f07" defer></script>
+<script src="app.js?v=ae98d2c5" defer></script>
+<script src="anim.js?v=8a5d3514" defer></script>
+<script src="hiz.js?v=a4026059" defer></script>
 </body>
 </html>

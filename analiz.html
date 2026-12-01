@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://huveyda.com.tr/analiz">
 <meta property="og:title" content="Ücretsiz yapay zekâ görünürlük analizi"><meta property="og:description" content="Siteniz ChatGPT, Gemini, Perplexity ve Claude'a ne kadar hazır?"><meta property="og:image" content="https://huveyda.com.tr/kapak.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffb31a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=5ea72884" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=290b9e3d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","@id":"https://huveyda.com.tr/analiz#sayfa","url":"https://huveyda.com.tr/analiz","name":"Ücretsiz yapay zekâ görünürlük analizi","inLanguage":"tr-TR","dateModified":"2026-11-29","isPartOf":{"@id":"https://huveyda.com.tr/#site"},"mainEntity":{"@id":"https://huveyda.com.tr/analiz#hizmet"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://huveyda.com.tr/"},{"@type":"ListItem","position":2,"name":"Analiz","item":"https://huveyda.com.tr/analiz"}]}},
@@ -25,15 +25,26 @@
 <section class="ahero no-print">
   <div class="wrap">
     <h1>Sitenizi yapay zekâ ajanının gözünden okuyun</h1>
-    <p class="lead">Yapay zekâ görünürlük analizi, sitenizin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya ne kadar hazır olduğunu 28 kontrolle ölçen ücretsiz bir testtir.</p>
+    <p class="lead">Yapay zekâ görünürlük analizi, sitenizin ChatGPT, Gemini, Perplexity ve Claude tarafından okunup alıntılanmaya ne kadar hazır olduğunu 28 kontrolle ölçen ücretsiz bir testtir. Sosyal medya hesabınızın ve marka adınızın bağını da buradan kontrol edin.</p>
+    <div class="qs tipler" id="tipler" role="tablist" aria-label="Neyi ölçelim?"><button type="button" role="tab" data-tip="site" aria-selected="true">Web sitesi</button><button type="button" role="tab" data-tip="sosyal" aria-selected="false" tabindex="-1">Sosyal medya</button><button type="button" role="tab" data-tip="marka" aria-selected="false" tabindex="-1">Marka adı</button></div>
     <form class="scan" id="analiz" action="/analiz" method="get" autocomplete="off" novalidate>
       <label class="sr" for="site">Web siteniz</label>
       <div class="scan__box"><input id="site" name="site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="siteniz.com.tr" required><button class="btn" type="submit">Analiz et</button></div>
       <p class="scan__err" role="alert" hidden></p>
     </form>
+    <form class="scan kf" id="fsosyal" autocomplete="off" novalidate hidden>
+      <div class="kf__g"><label>Ağ<select name="ag"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="tiktok">TikTok</option><option value="x">X</option><option value="linkedin">LinkedIn</option></select></label><label>Kullanıcı adı ya da profil adresi<input name="q" type="text" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@hesabiniz"></label><label>Siteniz (isteğe bağlı)<input name="s" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="siteniz.com.tr"></label><button class="btn" type="submit">Kontrol et</button></div>
+      <p class="scan__err" role="alert" hidden></p>
+    </form>
+    <form class="scan kf" id="fmarka" autocomplete="off" novalidate hidden>
+      <div class="kf__g"><label>Marka adı<input name="q" type="text" maxlength="60" placeholder="Örnek Nakliyat"></label><label>Şehir (isteğe bağlı)<input name="sehir" type="text" maxlength="40" placeholder="Bursa"></label><label>Siteniz (isteğe bağlı)<input name="s" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="siteniz.com.tr"></label><button class="btn" type="submit">Kontrol et</button></div>
+      <p class="scan__err" role="alert" hidden></p>
+    </form>
     <form class="yardim" id="yardim" hidden><p><b id="yardimSite"></b> için sonucu elle hazırlayalım. Nasıl ulaşalım?</p><label>Adınız<input name="ad" required maxlength="80" autocomplete="name"></label><label>Telefon ya da e-posta<input name="iletisim" required maxlength="120"></label><button class="btn">Gönder</button><p>Bilgileriniz yalnız size dönmek için kullanılır. <a href="/kvkk">KVKK metni</a></p><p role="status"></p></form>
   </div>
 </section>
+
+<section class="wrap ksonuc" id="ksonuc" hidden></section>
 
 <section class="result" id="sonuc" hidden>
   <div class="wrap">
@@ -58,9 +69,10 @@
 </section>
 </main>
 <footer class="foot on-plum no-print"><div class="wrap foot__in"><a class="logo logo--light" href="/" aria-label="Hüveyda ana sayfa"><span class="logo__mark" aria-hidden="true"></span>hüveyda</a><nav aria-label="Alt menü"><a href="/analiz">Analiz</a><a href="/karsilastir">Karşılaştır</a><a href="/harita">Harita SEO</a><a href="/reklam-saldirilari">Reklam saldırıları</a><a href="/araclar">Araçlar</a><a href="/rehber">Rehber</a><a href="/yontem">Yöntem</a><a href="/ornek-rapor">Örnek rapor</a><a href="/bot-kaydi">Bot kaydı</a><a href="/#fiyatlar">Fiyatlar</a><a href="/hakkimizda">Hakkımızda</a><a href="/kvkk">KVKK</a></nav><small>© 2026 Hüveyda</small></div></footer>
-<script src="sayfa.js" defer></script>
-<script src="hiz.js" defer></script>
-<script src="cihaz.js" defer></script>
-<script src="rapor.js" defer></script>
+<script src="sayfa.js?v=e0bcf183" defer></script>
+<script src="hiz.js?v=a4026059" defer></script>
+<script src="kimlik.js?v=2ae78f07" defer></script>
+<script src="cihaz.js?v=1cbefcf4" defer></script>
+<script src="rapor.js?v=05282c60" defer></script>
 </body>
 </html>

@@ -169,5 +169,5 @@
   if (q.get('r') || q.get('site') || q.get('ornek')) { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); }
   if (q.get('r')) K.load('/api/rapor?id=' + encodeURIComponent(q.get('r'))).then(render).catch(function (e) { fail(e.message); });
   else if (q.get('ornek')) K.load('/ornek-rapor.json').then(render).catch(function (e) { fail(e.message); });
-  else if (q.get('site')) run(q.get('site'));
+  else if (q.get('site') && !/^(sosyal|marka)$/.test(q.get('tip') || '')) run(q.get('site'));
 })();
