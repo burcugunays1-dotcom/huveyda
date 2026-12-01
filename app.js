@@ -13,27 +13,21 @@
   addEventListener('hashchange', hepsi);
   addEventListener('load', function () { setTimeout(function () { bosta(sirada); }, 400); });
 
-  // ---- boşluk: cümle döner, örnek adres yazılır; ziyaretçi dokununca durur ----
+  // ---- üçlü arama kutusu ----
   var T = {
-    site: { pre: 'Yapay zekâya sorulduğunda', post: 'önerilsin.', orn: ['markaniz.com.tr', 'sirketiniz.com', 'isletmeniz.com.tr'], bos: 'siteniz.com.tr', ipucu: 'Boşluğa sitenizi yazın. Ücretsiz, kayıt istemez.' },
-    sosyal: { pre: 'Markanız arandığında', post: 'görünsün.', orn: ['@markaniz', '@sirketiniz', '@isletmeniz'], bos: '@hesabiniz', ipucu: 'Kullanıcı adı ya da profil adresi. Sitenizle bağı kontrol edilir.' },
-    marka: { pre: 'Sektörünüz konuşulurken', post: 'anılsın.', orn: ['Markanız', 'Şirketiniz', 'İşletmeniz'], bos: 'Marka adınız', ipucu: 'Adınızla bulunan site, harita ve bilgi kaynakları kontrol edilir.' }
+    site: { b: 'Siteniz ne kadar görünür?', i: "Adresinizi yazın; Google'ın ve yapay zekâ botlarının sayfanızı nasıl okuduğunu ve neyin eksik olduğunu gösterelim.", bos: 'siteniz.com.tr' },
+    sosyal: { b: 'Hesabınız işletmenize bağlı mı?', i: 'Kullanıcı adınızı ya da profil adresinizi yazın; hesabınızın sitenizle ve marka adınızla eşleşip eşleşmediğini gösterelim.', bos: '@hesabiniz' },
+    marka: { b: 'Markanız doğru tanınıyor mu?', i: 'Marka adınızı yazın; adınızla bulunan siteyi, harita kaydını ve sizinle karışabilecek adları gösterelim.', bos: 'Marka adınız' }
   };
-  var qs = $$('.qs button'), site = $('#site'), hata = $('#hata'), say = $('.say'), auto = !K.calm, timer, tip = 'site', n0 = 0;
-  function set(k) {
-    tip = k; n0 = 0;
-    qs.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-tip') === k); });
-    $('#pre').textContent = T[k].pre; $('#post').textContent = T[k].post; $('#ipucu').textContent = T[k].ipucu; site.placeholder = T[k].bos; hata.hidden = true;
-  }
-  function stop() { auto = false; clearTimeout(timer); site.placeholder = T[tip].bos; }
-  function type(txt, done) { var n = 0; (function go() { if (!auto) return; site.placeholder = txt.slice(0, ++n); timer = setTimeout(n < txt.length ? go : done, n < txt.length ? 55 : 1900); })(); }
-  function cycle(turn) { if (!auto) return; type(T[tip].orn[n0++ % 3], function () { if (turn >= 4) return stop(); cycle(turn + 1); }); }
-  qs.forEach(function (b) { b.addEventListener('click', function () { stop(); set(b.getAttribute('data-tip')); site.focus(); }); });
-  site.addEventListener('focus', stop);
-  if (auto) timer = setTimeout(function () { cycle(0); }, 1400);
+  var qs = $$('.qs button'), site = $('#site'), hata = $('#hata'), tip = 'site';
+  qs.forEach(function (b) { b.addEventListener('click', function () {
+    tip = b.getAttribute('data-tip');
+    qs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    $('#baslik').textContent = T[tip].b; $('#ipucu').textContent = T[tip].i; site.placeholder = T[tip].bos; hata.hidden = true; site.focus();
+  }); });
   $('#analiz').addEventListener('submit', function (e) {
     var v = site.value.trim(), t = v ? K.tur(v, tip) : tip, h = K.host(v);
-    if (v.length < 2 || (t === 'site' && !h)) { e.preventDefault(); stop(); hata.textContent = tip === 'site' ? 'Cümledeki boşluğa sitenizin adresini yazın: ornek.com.tr' : tip === 'sosyal' ? 'Cümledeki boşluğa hesabınızı yazın: @hesabiniz' : 'Cümledeki boşluğa marka adınızı yazın.'; hata.hidden = false; site.focus(); return; }
+    if (v.length < 2 || (t === 'site' && !h)) { e.preventDefault(); hata.textContent = tip === 'site' ? 'Sitenizin adresini yazın: ornek.com.tr' : tip === 'sosyal' ? 'Hesabınızı yazın: @hesabiniz' : 'Marka adınızı yazın.'; hata.hidden = false; site.focus(); return; }
     if (t === 'site') { site.value = h; return; }
     e.preventDefault(); location.href = '/analiz?tip=' + t + '&q=' + encodeURIComponent(v);
   });
