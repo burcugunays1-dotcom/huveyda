@@ -15,9 +15,9 @@
 
   // ---- boşluk: cümle döner, örnek adres yazılır; ziyaretçi dokununca durur ----
   var T = {
-    site: { pre: "Bursa'da ev taşımak için size", post: 'adresini öneririm.', orn: ['ornek-nakliyat.com', 'ornek-cilingir.com', 'ornek-hurda.com.tr'], bos: 'siteniz.com.tr', ipucu: 'Boşluğa sitenizi yazın. Ücretsiz, kayıt istemez.' },
-    sosyal: { pre: 'Yaptıkları işi görmek için', post: 'hesabına bakın.', orn: ['@orneknakliyat', '@ornekcilingir', '@ornekhurda'], bos: '@hesabiniz', ipucu: 'Kullanıcı adı ya da profil adresi. Sitenizle bağı kontrol edilir.' },
-    marka: { pre: 'Bu işi sorarsanız size', post: 'adını veririm.', orn: ['Örnek Nakliyat', 'Örnek Çilingir', 'Örnek Hurda'], bos: 'Marka adınız', ipucu: 'Adınızla bulunan site, harita ve bilgi kaynakları kontrol edilir.' }
+    site: { pre: 'Yapay zekâya sorulduğunda', post: 'önerilsin.', orn: ['markaniz.com.tr', 'sirketiniz.com', 'isletmeniz.com.tr'], bos: 'siteniz.com.tr', ipucu: 'Boşluğa sitenizi yazın. Ücretsiz, kayıt istemez.' },
+    sosyal: { pre: 'Markanız arandığında', post: 'görünsün.', orn: ['@markaniz', '@sirketiniz', '@isletmeniz'], bos: '@hesabiniz', ipucu: 'Kullanıcı adı ya da profil adresi. Sitenizle bağı kontrol edilir.' },
+    marka: { pre: 'Sektörünüz konuşulurken', post: 'anılsın.', orn: ['Markanız', 'Şirketiniz', 'İşletmeniz'], bos: 'Marka adınız', ipucu: 'Adınızla bulunan site, harita ve bilgi kaynakları kontrol edilir.' }
   };
   var qs = $$('.qs button'), site = $('#site'), hata = $('#hata'), say = $('.say'), auto = !K.calm, timer, tip = 'site', n0 = 0;
   function set(k) {
